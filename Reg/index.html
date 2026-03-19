@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Регистрация</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="reg-container">
+        
+        <div class="header-block">
+            <button class="back-btn" onclick="window.location.href='index.html'">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M19 12H5" stroke="#1F3C88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 19L5 12L12 5" stroke="#1F3C88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <h1 class="main-title">РЕГИСТРАЦИЯ</h1>
+        </div>
+
+        <div class="photo-upload">
+            <input type="file" id="avatar" class="file-input" accept="image/*">
+            <label for="avatar" class="photo-label">фото</label>
+        </div>
+
+        <div class="reg-form">
+            <input type="text" placeholder="Введи никнейм" class="reg-input-oval">
+            
+            <input type="password" placeholder="Пароль" class="reg-input-oval">
+            
+            <button class="confirm-btn">Подтвердить</button>
+        </div>
+
+        <div class="consent-block">
+            <input type="checkbox" id="consent" class="consent-check">
+            <label for="consent" class="consent-label">Согласие......</label>
+        </div>
+
+    </div>
+
+</body>
+</html>

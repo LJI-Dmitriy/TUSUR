@@ -1,0 +1,181 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    /* Твоя палитра */
+    --clr-primary: #1F3C88;
+    --clr-accent: #F5A623;
+    --clr-bg: #F4F6FA;
+    --clr-card: #FFFFFF;
+    --clr-main-text: #1E1E1E;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent; /* Убираем блик при нажатии на мобильных */
+}
+
+body {
+    font-family: "Manrope", sans-serif;
+    /* На макете фон белый, мы используем цвет Карточек из твоей палитры */
+    background-color: var(--clr-card); 
+    height: 100vh;
+    overflow: hidden; /* Запрещаем скролл самого body */
+}
+
+.reg-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 3vh 6vw; /* Пропорциональные отступы */
+}
+
+/* --- ВЕРХНИЙ БЛОК --- */
+.header-block {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    margin-bottom: 8vh; /* Отступ до фото */
+    padding-top: 1vh;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    z-index: 5;
+}
+
+.main-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%); /* Центрируем заголовок относительно экрана */
+    font-size: 8vw; /* Адаптивный шрифт */
+    font-weight: 500;
+    color: var(--clr-main-text);
+    text-transform: uppercase;
+}
+
+/* --- БЛОК ФОТО (АВАТАР) --- */
+.photo-upload {
+    position: relative;
+    width: 28vw;
+    height: 28vw;
+    max-width: 140px;
+    max-height: 140px;
+    background-color: #D8D8D8; /* Серый, как на макете */
+    border-radius: 50%; /* Идеальный круг */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12vh; /* Большой отступ до формы */
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.photo-upload:hover {
+    transform: scale(1.03);
+}
+
+.file-input {
+    display: none; /* Прячем стандартный инпут выбора файла */
+}
+
+.photo-label {
+    color: var(--clr-main-text);
+    font-size: 5vw;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+/* --- ФОРМА И КНОПКИ --- */
+.reg-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px; /* Расстояние между элементами */
+    margin-bottom: auto; /* Толкаем согласие вниз */
+}
+
+.reg-input-oval, .confirm-btn {
+    width: 85%;
+    max-width: 320px;
+    padding: 18px 25px;
+    border-radius: 100px; /* Идеальные овалы */
+    font-family: "Manrope", sans-serif;
+    font-size: 5.5vw;
+    text-align: center;
+    cursor: pointer;
+}
+
+/* Стили для инпутов (никнейм и пароль) */
+.reg-input-oval {
+    border: 1.5px solid #6B7280; /* Тонкая рамка, как на макете */
+    background-color: transparent;
+    color: var(--clr-main-text);
+    outline: none;
+}
+
+.reg-input-oval::placeholder {
+    color: var(--clr-main-text);
+    opacity: 0.8;
+}
+
+/* Стили для кнопки (Подтвердить) */
+.confirm-btn {
+    border: 1.5px solid #1F3C88; /* Синяя рамка (Первичный) */
+    background-color: transparent;
+    color: #1F3C88;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+/* --- ТВОЕ ЖЕЛТОЕ СВЕЧЕНИЕ НА НАЖАТИЕ --- */
+.confirm-btn:active {
+    background-color: rgba(245, 166, 35, 0.1); /* Легкая заливка акцентом */
+    /* Фирменное желтое свечение акцента */
+    box-shadow: 0 0 25px rgba(245, 166, 35, 0.6); 
+    border-color: #F5A623;
+    color: #F5A623;
+    transform: translateY(1px);
+}
+
+/* --- БЛОК СОГЛАСИЯ --- */
+.consent-block {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    align-self: flex-start; /* Прижимаем влево */
+    padding-left: 10vw;
+    padding-bottom: 2vh;
+    margin-top: 20px;
+}
+
+.consent-check {
+    width: 24px;
+    height: 24px;
+    border: 1px solid #1E1E1E;
+    border-radius: 2px;
+    accent-color: #1F3C88; /* Синий цвет галочки */
+}
+
+.consent-label {
+    font-size: 4vw;
+    color: var(--clr-main-text);
+    cursor: pointer;
+}
+
+/* --- АДАПТИВНОСТЬ ДЛЯ МАЛЕНЬКИХ ЭКРАНОВ --- */
+@media (max-height: 600px) {
+    .header-block { margin-bottom: 4vh; }
+    .photo-upload { width: 22vw; height: 22vw; margin-bottom: 6vh; }
+    .main-title { font-size: 6vw; }
+    .reg-form { gap: 10px; }
+    .reg-input-oval, .confirm-btn { font-size: 4.5vw; padding: 14px 20px; }
+}

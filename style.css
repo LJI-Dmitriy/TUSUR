@@ -1,0 +1,170 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap');
+
+.colors{
+    color: #1F3C88; /* Первичный */
+    color: #4B7BEC; /* Вторичный */
+    color: #F5A623; /* Акцент */
+    color: #F4F6FA; /* Фон */
+    color: #FFFFFF; /* Карточки */
+    color: #1E1E1E; /* Основной текст*/
+    color: #6B7280; /* Вторичный текст*/
+    color: #2E8B57; /* Успех */
+    color: #D64545; /* Ошибка*/
+    /*color: #666;  
+    color: #666;
+    linear-gradient(135deg, #1F3C88 0%, #4B7BEC 100%);  */
+
+
+
+}
+:root {
+    /* Более серый фон для нижней панели (ближе к твоему скриншоту) */
+    --clr-bottom-gray: #D1D5DB; 
+    --clr-white: #FFFFFF;
+    --clr-text: #1E1E1E;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent; /* Убирает синюю рамку при нажатии на мобильных */
+}
+
+body {
+    font-family: "Manrope", sans-serif;
+    background-color: #F4F6FA;
+    height: 100vh;
+    overflow: hidden; /* Чтобы страница не скроллилась сама по себе */
+}
+
+/* Контейнер на весь экран */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+}
+
+/* 2. Верхняя белая часть */
+.hero-section {
+    flex: 1; /* Занимает всё свободное место сверху */
+    background-color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px 0 20px;
+    text-align: center;
+}
+
+.main-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1E1E1E;
+    margin-bottom: 15px;
+}
+
+.sub-title {
+    font-size: 20px;
+    font-weight: 500;
+    color: #1E1E1E;
+    line-height: 1.3;
+    max-width: 280px;
+    margin-bottom: 20px;
+}
+
+.char-image {
+    max-height: 45vh; /* Ограничиваем высоту рыси */
+    width: auto;
+    object-fit: contain;
+    margin-top: auto; /* Прижимает картинку к нижней шторке */
+}
+
+/* 3. Нижняя серая шторка */
+.bottom-panel {
+    background-color: #D8D8D8; /* Тот самый серый фон */
+    border-radius: 40px 40px 0 0; /* Глубокое закругление сверху */
+    padding: 35px 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    /* Высота шторки подстраивается под содержимое, но занимает около 35-40% экрана */
+    min-height: 35vh; 
+    box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* 4. Кнопки-овалы */
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.btn-oval {
+    width: 100%;
+    background-color: #FFFFFF;
+    color: #1E1E1E;
+    
+    /* Делаем идеальный овал */
+    padding: 20px 0;
+    border: none;
+    border-radius: 100px; 
+    
+    font-family: "Manrope", sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    text-transform: lowercase; /* Маленькие буквы */
+    cursor: pointer;
+    transition: transform 0.1s ease, background-color 0.2s ease;
+    
+    /* Легкая тень для объема, как на макете */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Эффект нажатия */
+.btn-oval:active {
+    transform: scale(0.99);
+    background-color: #F9F9F9;
+}
+
+/* 5. Блок согласия */
+.consent-block {
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-left: 10px;
+}
+
+/* Кастомный квадратный чекбокс */
+.custom-checkbox {
+    width: 24px;
+    height: 24px;
+    background-color: #FFFFFF;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.consent-text {
+    font-size: 14px;
+    color: #4B5563;
+    font-weight: 500;
+}
+
+/* 6. Адаптивность для разных телефонов */
+@media (max-width: 380px) {
+    .main-title { font-size: 28px; }
+    .sub-title { font-size: 18px; }
+    .btn-oval { padding: 14px 0; font-size: 18px; }
+    .bottom-panel { padding: 25px 20px; }
+}
+
+@media (min-width: 768px) {
+    /* Чтобы на планшетах/ПК не растягивалось во всю ширину */
+    .app-container {
+        max-width: 450px;
+        margin: 0 auto;
+        border: 1px solid #E5E7EB;
+    }
+}

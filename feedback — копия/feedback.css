@@ -1,0 +1,240 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    /* Твоя палитра */
+    --clr-primary: #1F3C88;      /* Первичный (на всякий случай) */
+    --clr-accent: #F5A623;       /* Акцент (свечение) */
+    --clr-text-main: #1E1E1E;    /* Основной текст */
+    --clr-text-sub: #6B7280;     /* Вторичный текст */
+    --clr-card: #FFFFFF;         /* Карточки/Экран */
+    --clr-bg-outer: #D0C8C8;     /* Внешний фон (светло-серый) */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: "Manrope", sans-serif;
+    background-color: var(--clr-bg-outer); /* Серый фон всей страницы */
+    color: var(--clr-text-main);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Запрещаем скролл body */
+}
+
+/* Внешний серый фон, имитирующий макет */
+.outer-bg {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2vh 0;
+}
+
+/* Белое 'окно' телефона */
+.phone-screen {
+    background-color: var(--clr-card);
+    width: 100%;
+    max-width: 480px; /* Макс. ширина для десктопа */
+    height: 100%;
+    max-height: 90vh; /* Макс. высота */
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 3vh 6vw;
+    overflow-y: auto; /* Внутри экрана можно скроллить */
+}
+
+/* --- ШАПКА --- */
+.main-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3vh;
+}
+
+.header-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.burger-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.burger-menu span {
+    display: block;
+    width: 32px;
+    height: 3.5px;
+    background-color: var(--clr-text-main);
+    border-radius: 2px;
+}
+
+/* --- ЗАГОЛОВОК --- */
+.page-title {
+    font-size: 6vw; /* Адаптивный шрифт */
+    font-weight: 500;
+    text-align: center;
+    text-transform: uppercase; /* Все заглавные */
+    margin-bottom: 5vh;
+}
+
+/* --- КОНТЕНТ --- */
+.content {
+    flex-grow: 1; /* Занимает все свободное пространство */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5vh; /* Отступ между рамкой и персонажем */
+}
+
+/* Блок с текстом в рамке */
+.success-box {
+    width: 95%;
+    max-width: 380px;
+    padding: 25px;
+    border: 1.5px solid var(--clr-text-main); /* Тонкая черная рамка */
+    border-radius: 12px;
+}
+
+.big-text {
+    font-size: 5vw;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--clr-text-main);
+    margin-bottom: 25px;
+}
+
+.small-text {
+    font-size: 5vw;
+    font-weight: 500;
+    color: var(--clr-text-main);
+}
+
+/* Адаптивные шрифты для десктопа */
+@media (min-width: 480px) {
+    .page-title { font-size: 28px; }
+    .big-text { font-size: 24px; }
+    .small-text { font-size: 24px; }
+    .phone-screen { padding: 25px 30px; }
+}
+
+/* --- ПЕРСОНАЖ --- */
+.character-wrapper {
+    width: 60vw;
+    height: 60vw;
+    max-width: 280px;
+    max-height: 280px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end; /* Чтобы рысь была внизу рамки */
+}
+
+.char-image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* Сохраняет пропорции */
+}
+
+/* --- КНОПКА (ФУТЕР) --- */
+.main-footer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 3vh 0;
+    background-color: var(--clr-card); /* Белый фон, чтобы перекрывать контент при скролле */
+    position: sticky; /* Прилипает к низу экрана телефона */
+    bottom: -1px;
+}
+
+.action-btn {
+    width: 85%;
+    max-width: 340px;
+    padding: 16px 25px;
+    border: 1.5px solid var(--clr-text-main); /* Черная рамка */
+    background-color: transparent;
+    color: var(--clr-text-main);
+    font-family: "Manrope", sans-serif;
+    font-size: 4vw; /* Адаптивный шрифт */
+    font-weight: 600;
+    border-radius: 100px; /* Идеальный овал */
+    cursor: pointer;
+    transition: all 0.15s ease; /* Быстрый переход для отклика */
+    outline: none;
+}
+
+/* Адаптивный шрифт для десктопа */
+@media (min-width: 480px) {
+    .action-btn { font-size: 18px; }
+}
+
+/* --- ТО САМОЕ ЖЕЛТОЕ СВЕЧЕНИЕ НА НАЖАТИЕ --- */
+.action-btn:active {
+    background-color: rgba(245, 166, 35, 0.05); /* Едва заметный желтый фон */
+    border-color: var(--clr-accent);           /* Рамка становится желтой */
+    color: var(--clr-accent);                  /* Текст становится желтым */
+    
+    /* Твое фирменное свечение */
+    box-shadow: 0 0 25px rgba(245, 166, 35, 0.7); 
+    
+    /* Легкий эффект продавливания */
+    transform: scale(0.98); 
+}
+/* Контейнер для текста и бара */
+.progress-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 4vh;
+}
+
+/* Надпись над баром */
+.progress-label {
+    font-size: 4.5vw;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: var(--clr-text-main);
+}
+
+/* Внешний овал (рамка) */
+.progress-bar-outline {
+    width: 100%;
+    max-width: 320px;
+    height: 18px; /* Высота башни */
+    border: 1.5px solid var(--clr-text-main); /* Черная рамка как у кнопок */
+    border-radius: 100px; /* Овал */
+    padding: 2px; /* Отступ для внутреннего заполнения */
+    background-color: transparent;
+    overflow: hidden;
+}
+
+/* Внутренняя часть (заполнение) */
+.progress-fill {
+    height: 100%;
+    background-color: var(--clr-primary); /* Синий цвет из твоей палитры */
+    border-radius: 100px;
+    transition: width 0.5s ease-out; /* Плавное заполнение */
+}
+
+/* Для десктопа */
+@media (min-width: 480px) {
+    .progress-label { font-size: 18px; }
+    .progress-bar-outline { height: 20px; }
+}
